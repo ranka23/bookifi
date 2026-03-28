@@ -1,7 +1,10 @@
 "use client"
 
 import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { 
+    useForm,
+    ControllerRenderProps,
+} from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { Upload, Image as ImageIcon, X } from 'lucide-react'
@@ -59,7 +62,11 @@ const UploadForm = () => {
         setIsSubmitting(false)
     }
 
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, field: any, setName: (name: string | null) => void) => {
+    const handleFileChange = (
+        e: React.ChangeEvent<HTMLInputElement>, 
+        field: ControllerRenderProps<z.infer<typeof formSchema>, "pdfFile" | "coverImage">, 
+        setName: (name: string | null) => void
+    ) => {
         const file = e.target.files?.[0]
         if (file) {
             field.onChange(file)
@@ -67,7 +74,10 @@ const UploadForm = () => {
         }
     }
 
-    const removeFile = (field: any, setName: (name: string | null) => void) => {
+    const removeFile = (
+        field: ControllerRenderProps<z.infer<typeof formSchema>, "pdfFile" | "coverImage">, 
+        setName: (name: string | null) => void
+    ) => {
         field.onChange(undefined)
         setName(null)
     }
@@ -102,7 +112,7 @@ const UploadForm = () => {
                                         ) : (
                                             <div className="upload-dropzone-uploaded flex items-center justify-between p-4 border rounded-lg bg-white">
                                                 <div className="flex items-center space-x-3 overflow-hidden">
-                                                    <Upload className="w-5 h-5 text-[#663820] flex-shrink-0" />
+                                                    <Upload className="w-5 h-5 text-[#663820] shrink-0" />
                                                     <span className="truncate font-medium">{pdfName}</span>
                                                 </div>
                                                 <Button
@@ -147,7 +157,7 @@ const UploadForm = () => {
                                         ) : (
                                             <div className="upload-dropzone-uploaded flex items-center justify-between p-4 border rounded-lg bg-white">
                                                 <div className="flex items-center space-x-3 overflow-hidden">
-                                                    <ImageIcon className="w-5 h-5 text-[#663820] flex-shrink-0" />
+                                                    <ImageIcon className="w-5 h-5 text-[#663820] shrink-0" />
                                                     <span className="truncate font-medium">{coverName}</span>
                                                 </div>
                                                 <Button
@@ -220,10 +230,10 @@ const UploadForm = () => {
                                         className="space-y-6"
                                     >
                                         <div className="space-y-3">
-                                            <p className="text-sm text-[var(--text-secondary)]">Male Voices</p>
+                                            <p className="text-sm text-(--text-secondary)">Male Voices</p>
                                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                 {voiceCategories.male.map((key) => {
-                                                    const voice = (voiceOptions as any)[key]
+                                                    const option = voiceOptions[key as keyof typeof voiceOptions]
                                                     const isSelected = field.value === key
                                                     return (
                                                         <FormItem key={key} className="space-y-0">
@@ -244,9 +254,9 @@ const UploadForm = () => {
                                                                     )}>
                                                                         {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                                                                     </div>
-                                                                    <span className="font-bold">{voice.name}</span>
+                                                                    <span className="font-bold">{option.name}</span>
                                                                 </div>
-                                                                <p className="text-xs text-[var(--text-secondary)] leading-tight">{voice.description}</p>
+                                                                <p className="text-xs text-(--text-secondary) leading-tight">{option.description}</p>
                                                             </div>
                                                         </FormItem>
                                                     )
@@ -255,10 +265,10 @@ const UploadForm = () => {
                                         </div>
 
                                         <div className="space-y-3">
-                                            <p className="text-sm text-[var(--text-secondary)]">Female Voices</p>
+                                            <p className="text-sm text-(--text-secondary)">Female Voices</p>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                                {voiceCategories.female.map((key) => {
-                                                    const voice = (voiceOptions as any)[key]
+                                                {voiceCategories.female.map(key => {
+                                                    const voice = voiceOptions[key as keyof typeof voiceOptions]
                                                     const isSelected = field.value === key
                                                     return (
                                                         <FormItem key={key} className="space-y-0">
@@ -281,7 +291,7 @@ const UploadForm = () => {
                                                                     </div>
                                                                     <span className="font-bold">{voice.name}</span>
                                                                 </div>
-                                                                <p className="text-xs text-[var(--text-secondary)] leading-tight">{voice.description}</p>
+                                                                <p className="text-xs text-(--text-secondary) leading-tight">{voice.description}</p>
                                                             </div>
                                                         </FormItem>
                                                     )
